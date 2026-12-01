@@ -20,11 +20,30 @@ jobs:
         run: |
           bash <(curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
           ./actionlint -color
-  # --- stack-specific jobs go here (lint / test / build) ---
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check site files
+        run: |
+          set -e
+          for f in index.html robots.txt \
+            assets/images/piano-black/01-side-right.png \
+            assets/images/piano-black/web/01-side-right.webp \
+            assets/images/bright-silver/01-side-right.png \
+            assets/images/bright-silver/web/01-side-right.webp; do
+            test -f "$f" || { echo "missing: $f"; exit 1; }
+          done
+          grep -q 'name="robots"' index.html
+          grep -q 'noindex' index.html
+          grep -q 'Disallow: /' robots.txt
+          echo "site files ok"
   # ci-ok is the one required check: add every job above to its needs.
   ci-ok:
     if: always()
-    needs: [actionlint]
+    needs: [actionlint, site]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs passed

@@ -16,3 +16,6 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# GitHub Pages staging
+_site/
