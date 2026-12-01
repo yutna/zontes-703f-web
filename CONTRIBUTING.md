@@ -28,4 +28,14 @@ on GitHub are the changelog.
 
 ## Local development
 
-<!-- Stack-specific setup, build and test commands go here. -->
+There is no build step, package manager, or bundler. Open `index.html`
+directly, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+CI runs actionlint and a small check that the site files, the noindex meta,
+and `robots.txt` are present. The deploy workflow is in
+`.github/workflows/pages.yml`.
