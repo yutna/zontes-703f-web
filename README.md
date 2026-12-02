@@ -20,17 +20,23 @@ noindexed; share by link.
   top-bar toggle persists the choice.
 - A colour switcher for Piano Black (the launch colour in Thailand) and
   Bright Silver (not launched in Thailand — the UI keeps a warning visible).
-- A payment planner: down payment, flat annual rate, 12/24/36/48/60-month
-  table, effective APR, and a day-one cost estimate.
+- A payment planner based on the allRIDE Zontes leaflet for Motor Expo 2026:
+  six down-payment tiers (0–25%), 18/24/30/36/42/48/60-month terms, a full
+  promo matrix, effective APR, and a day-one cost estimate. The rate stays
+  editable for offers outside the leaflet.
 - A one-page A4 print summary and a copy-to-clipboard summary.
 
 ## Notes
 
 - This is a fan project. It is not affiliated with Zontes Thailand, its
   dealers, or any lender.
-- The payment table is a planning estimate, not a quote or an offer. Its
-  default **4.25%** is only a starting assumption, not a rate announced for
-  this model. Change it to the rate you are actually offered.
+- The payment table defaults to the 25% down / 3.75% / 60-month row of the
+  allRIDE Zontes leaflet for Motor Expo 2026 (2–13 December 2026). The
+  promotion may end or change after the expo; change the rate to the one you
+  are actually offered. This is a planning estimate, not a quote or an offer.
+- The leaflet quotes a flat annual rate and rounds each instalment up to the
+  next baht. The page reproduces that method; the totals are the rounded
+  instalment multiplied by the number of months.
 - Bright Silver is not launched in Thailand. The image set is a preview from
   the international version and the page says so when selected.
 - The site is intentionally noindexed (`meta robots` and `robots.txt`).
